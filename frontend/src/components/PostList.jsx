@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import CommentBox from "./CommentBox";
 import "./PostList.css";
+import background from "../assets/background.jpg"
 import { AiFillDislike, AiFillLike } from "react-icons/ai";
 
 export default function PostList() {
@@ -23,11 +24,12 @@ export default function PostList() {
                     }
                 });
                 const data = await res.json();
+                console.log("Fetched posts:", data.map(p => ({ title: p.title, createdAt: p.createdAt })));
                 if(!res.ok){ 
                     throw new Error(data.message || "Failed to fetch posts.");
                 }
                 console.log("fetch posts:",data);
-                const sortedPosts = data.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+                const sortedPosts = data.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt).getTime());
                 setPosts(sortedPosts);
             }catch(err){
                 setError(err.message);
@@ -62,7 +64,7 @@ export default function PostList() {
     if(error) return <p className="text-center mt-4 text-danger">Error: {error}</p>;
     
     return (
-    <div className="container my-4 ">
+    <div className="container my-4" style={{backgroundImage: `url(${background})`, backgroundSize: 'cover', backgroundPosition: 'center', minHeight: '100vh', padding: '2rem'}}>
         <div className="text-center mb-4">
             <button className="post-btn" onClick={() => navigate("/post")}>Create New Post</button>
         </div>  
