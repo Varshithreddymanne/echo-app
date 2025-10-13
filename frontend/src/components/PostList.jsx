@@ -27,6 +27,8 @@ export default function PostList() {
                     throw new Error(data.message || "Failed to fetch posts.");
                 }
                 console.log("fetch posts:",data);
+                const sortedPosts = data.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+                setPosts(sortedPosts);
                 setPosts(data);
             }catch(err){
                 setError(err.message);
