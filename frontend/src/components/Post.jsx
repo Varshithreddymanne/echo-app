@@ -20,7 +20,8 @@ export default function Post(){
         setError("");
         try{
             const token = localStorage.getItem("token");
-            const res = await fetch("http://localhost:5000/api/posts",{
+            const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
+            const res = await fetch(`${API_URL}/api/posts`,{
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",

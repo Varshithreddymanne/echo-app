@@ -40,7 +40,8 @@ export default function PostList() {
     const handleLikeDislike = async (postId, type) => {
         console.log("handleLikeDislike called with:", postId, type);
         try {
-            const res = await fetch(`http://localhost:5000/api/posts/${postId}/${type}`, {
+            const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
+            const res = await fetch(`${API_URL}/api/posts/${postId}/${type}`, {
                 method: "POST",
                 headers: {
                 "Content-Type": "application/json",
