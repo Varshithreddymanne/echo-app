@@ -29,7 +29,6 @@ export default function PostList() {
                 console.log("fetch posts:",data);
                 const sortedPosts = data.sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
                 setPosts(sortedPosts);
-                setPosts(data);
             }catch(err){
                 setError(err.message);
             }finally{
