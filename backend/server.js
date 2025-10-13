@@ -5,18 +5,15 @@ import cors from "cors";
 import userRoutes from "./routes/userRoutes.js";
 import postRoutes from "./routes/postRoutes.js";
 
-dotenv.config();
 
+dotenv.config();
 const app = express();
 app.use(cors());
 app.use(express.json());
-
 app.use("/api/users", userRoutes);
 app.use("/api/posts", postRoutes);
 
-app.get("/", (req,res) => {
-    res.send("Echo backend is live")
-});
+
 
 const connectDB = async() => {
     try{

@@ -1,0 +1,53 @@
+
+.row{
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card{
+    max-width: 600px;
+    width: 100px;
+    margin: 10px auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.col-md-6{
+    max-width: 500px;
+}
+
+.custom-card{
+    width: 300px;
+    max-width: 300px;
+    border-radius: 10px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.custom-card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.15);
+}
+
+.comment-box{
+    border-radius: px;
+}
+
+.card-body{
+    padding: 1.2rem;
+}
+
+.post-btn {
+  background-color: #28a745; 
+  color: white;
+  font-size: 1.2rem;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out;
+}
+
+.post-btn:hover {
+  background-color: #218838; 
+}
