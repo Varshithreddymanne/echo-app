@@ -10,6 +10,7 @@ export default function Post(){
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const navigate = useNavigate();
+    const API_URL = process.env.NODE_ENV === "production" ? process.env.REACT_APP_API_URL : "http://localhost:5000";
     const handleSubmit = async (e) =>{
         e.preventDefault();
         if(!title.trim() || !content.trim() ){
@@ -20,7 +21,6 @@ export default function Post(){
         setError("");
         try{
             const token = localStorage.getItem("token");
-            const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
             const res = await fetch(`${API_URL}/api/posts`,{
                 method: "POST",
                 headers: {

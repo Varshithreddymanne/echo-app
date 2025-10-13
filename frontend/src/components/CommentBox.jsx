@@ -4,6 +4,7 @@ export default function CommentBox({ postId, token, setPosts }){
     const [commentText, setCommentText] = useState("");
     const[ loading, setLoading] = useState(false);
     const[ error, setError ] = useState("");
+    const API_URL = process.env.NODE_ENV === "production" ? process.env.REACT_APP_API_URL : "http://localhost:5000";
     const handlesubmit = async (e) => {
         e.preventDefault();
         if(!commentText.trim()) {
@@ -12,7 +13,7 @@ export default function CommentBox({ postId, token, setPosts }){
         setLoading(true);
         setError("");
         try{
-            const res = await fetch(`http://localhost:5000/api/posts/${postId}/comments`,{
+            const res = await fetch(`${API_URL}/api/posts/${postId}/comments`,{
                 method: "POST",
                 headers: {
                     "content-Type": "application/json",

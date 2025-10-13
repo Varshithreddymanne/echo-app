@@ -11,6 +11,7 @@ export default function Register() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const navigate = useNavigate();
+    const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
     const handleSubmit = async (e) => {
         e.preventDefault();
         if(!username.trim() || !email.trim() || !password.trim()){
@@ -21,7 +22,7 @@ export default function Register() {
         setLoading(true);
         setError("");
         try{
-            const res =  await fetch(`http://localhost:5000/api/users/register`, { 
+            const res =  await fetch(`${API_URL}/api/users/register`, { 
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"

@@ -10,6 +10,7 @@ export default function Login() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
     const navigate = useNavigate();
+    const API_URL = process.env.NODE_ENV === "production" ? process.env.REACT_APP_API_URL : "http://localhost:5000";
     const handleSubmit = async (e) => {
         e.preventDefault();
         if(!email.trim() || !password.trim()){
@@ -20,7 +21,6 @@ export default function Login() {
         setLoading(true);
         setError("");
         try{
-            const API_URL = process.env.REACT_APP_API_URL || "http://localhost:5000";
             const res =  await fetch(`${API_URL}/api/users/login`, { 
                 method: "POST",
                 headers: {
