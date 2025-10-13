@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
+import background from "../assets/background.jpg"
 import "./Post.css";
 
 export default function Post(){
@@ -42,8 +43,9 @@ export default function Post(){
     };
 
     return( 
-        <div className="post-container">
-        <form className="post-form" onSubmit={handleSubmit}>
+        <div className="post-container" style={{backgroundImage: `url(${background})`, backgroundSize: 'cover', backgroundPosition: 'center', minHeight: '100vh', display: 'flex', justifyContent: 'center', alignItems: 'flex-start', paddingTop: '4rem', paddingBottom: '4rem', paddingLeft: '2rem', paddingRight: '2rem'}}>
+        <form className="post-form"  onSubmit={handleSubmit} style={{
+                    backgroundColor: "rgba(253, 245, 230)", padding: "2rem", borderRadius: "10px", boxShadow: "0 4px 12px rgba(0,0,0,0.1)", width: "100%", maxWidth: "700px"}}>
             <h2 className="title">Create Post</h2>
             <input className="title-input" type="text" placeholder="Title" value={title} onChange={(e) => setTitle(e.target.value)}/>
             <div className="rte-wrapper">
